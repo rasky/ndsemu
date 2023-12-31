@@ -280,9 +280,10 @@ func (emu *NDSEmulator) hsync(x, y int) {
 	}
 
 	if y < cfg.VBlankFirstLine {
-		if x == 0 {
+		switch x {
+		case 0:
 			emu.beginLine(y)
-		} else if x == cfg.HBlankFirstDot {
+		case cfg.HBlankFirstDot:
 			emu.endLine(y)
 
 			// Trigger the DMA hblank event (only in visible part of screen)
