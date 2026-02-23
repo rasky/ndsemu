@@ -2,6 +2,7 @@ package debugger
 
 import (
 	"fmt"
+	"slices"
 
 	ui "github.com/gizak/termui"
 )
@@ -155,10 +156,8 @@ func (dbg *Debugger) checkBreapoint(cpuidx int, pc uint32) (string, bool) {
 		return "", true
 	}
 
-	for _, b := range dbg.userBkps {
-		if b == pc {
-			return fmt.Sprintf("user breakpoint at %08x", pc), true
-		}
+	if slices.Contains(dbg.userBkps, pc) {
+		return fmt.Sprintf("user breakpoint at %08x", pc), true
 	}
 	for idx, b := range dbg.ourBkps {
 		if b == pc {
@@ -183,16 +182,12 @@ func (dbg *Debugger) runMonitored() string {
 
 func (dbg *Debugger) resumeEmulation(running bool, cb func()) {
 	if running {
-		for i := 0; i < len(dbg.cpus); i++ {
+		for i := range dbg.cpus {
 			dbg.running[i] = true
 		}
 	} else {
-		for i := 0; i < len(dbg.cpus); i++ {
-			if i == dbg.curcpu {
-				dbg.running[i] = false
-			} else {
-				dbg.running[i] = true
-			}
+		for i := range dbg.cpus {
+			dbg.running[i] = i != dbg.curcpu
 		}
 	}
 	go func() {
@@ -206,7 +201,7 @@ func (dbg *Debugger) resumeEmulation(running bool, cb func()) {
 }
 
 func (dbg *Debugger) stopMonitored() {
-	for i := 0; i < len(dbg.cpus); i++ {
+	for i := range dbg.cpus {
 		dbg.running[i] = false
 	}
 }
