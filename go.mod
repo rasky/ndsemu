@@ -1,6 +1,6 @@
 module ndsemu
 
-go 1.21.3
+go 1.26
 
 require (
 	github.com/BurntSushi/toml v0.2.1-0.20160717150709-99064174e013

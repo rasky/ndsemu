@@ -31,8 +31,6 @@ github.com/rasky/gojit v0.0.0-20170619082035-3f68c53a974d h1:Xq/acDqDKhWgGzm8c/e
 github.com/rasky/gojit v0.0.0-20170619082035-3f68c53a974d/go.mod h1:BASizRnsIvrzgyY64zxdxZCQsy+eoLRWWBCPsyVXPvs=
 github.com/stretchr/testify v1.8.4 h1:CcVxjf3Q8PM0mHUKJCdn+eZZtm5yQwehR5yeSVQQcUk=
 github.com/stretchr/testify v1.8.4/go.mod h1:sz/lmYIOXD/1dqDmKjjqLyZ2RngseejIcXlSw2iwfAo=
-github.com/veandco/go-sdl2 v0.3.1-0.20180511015117-9f046b130c31 h1:KYyo5wFOqCpIWDSflX/Cu3jmH4rKPXWQM7S/B2FEhS4=
-github.com/veandco/go-sdl2 v0.3.1-0.20180511015117-9f046b130c31/go.mod h1:FB+kTpX9YTE+urhYiClnRzpOXbiWgaU3+5F2AB78DPg=
 github.com/veandco/go-sdl2 v0.4.35 h1:NohzsfageDWGtCd9nf7Pc3sokMK/MOK+UA2QMJARWzQ=
 github.com/veandco/go-sdl2 v0.4.35/go.mod h1:OROqMhHD43nT4/i9crJukyVecjPNYYuCofep6SNiAjY=
 golang.org/x/arch v0.0.0-20170323000348-58ea1a195b1a h1:LdY1BdGLupOJdxkXIeUzvLqs6j8EiWLUDRv0lAd0YXM=
