@@ -4,11 +4,12 @@ import (
 	"bytes"
 	"encoding/binary"
 	"fmt"
-	"ndsemu/emu/debugger"
-	log "ndsemu/emu/logger"
 	"strconv"
 
 	"golang.org/x/arch/x86/x86asm"
+
+	"ndsemu/emu/debugger"
+	log "ndsemu/emu/logger"
 )
 
 var RegNames = [16]string{

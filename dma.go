@@ -238,14 +238,16 @@ func (dma *HwDmaChannel) xfer() {
 			jit.Invalidate(dad)
 		}
 
-		if sinc == 0 || sinc == 3 {
+		switch sinc {
+		case 0, 3:
 			sad += wordsize
-		} else if sinc == 1 {
+		case 1:
 			sad -= wordsize
 		}
-		if dinc == 0 || dinc == 3 {
+		switch dinc {
+		case 0, 3:
 			dad += wordsize
-		} else if dinc == 1 {
+		case 1:
 			dad -= wordsize
 		}
 	}

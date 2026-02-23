@@ -46,7 +46,7 @@ func (dbg *Debugger) disasmBlock(pc uint32, sz int, area uint32) {
 	dbg.lines = make([]string, nlines)
 	dbg.linepc = make([]uint32, nlines)
 
-	for i := 0; i < nlines; i++ {
+	for i := range nlines {
 		var text string
 		var buf []byte
 		if pc>>24 != area>>24 {
@@ -85,26 +85,18 @@ func (dbg *Debugger) refreshCode() {
 	}
 
 	final := make([]string, 0, nlines)
-	for i := 0; i < len(dbg.linepc); i++ {
+	for i := range dbg.linepc {
 		line := dbg.lines[i]
 		if dbg.linepc[i] == curpc {
-			padlen := dbg.uiCode.Width - 5 - len(line)
-			if padlen < 0 {
-				padlen = 0
-			}
-			line = fmt.Sprintf("[%s%s](bg-green)", line,
-				strings.Repeat(" ", padlen))
+			padlen := max(dbg.uiCode.Width-5-len(line), 0)
+			line = fmt.Sprintf("[%s%s](bg-green)", line, strings.Repeat(" ", padlen))
 			dbg.pcline = i
 			if dbg.focusline == -1 {
 				dbg.focusline = i
 			}
 		} else if i == dbg.focusline {
-			padlen := dbg.uiCode.Width - 5 - len(line)
-			if padlen < 0 {
-				padlen = 0
-			}
-			line = fmt.Sprintf("[%s%s](bg-red)", line,
-				strings.Repeat(" ", padlen))
+			padlen := max(dbg.uiCode.Width-5-len(line), 0)
+			line = fmt.Sprintf("[%s%s](bg-red)", line, strings.Repeat(" ", padlen))
 		}
 		final = append(final, line)
 	}

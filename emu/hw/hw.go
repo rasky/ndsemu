@@ -52,7 +52,7 @@ type Output struct {
 	audioEnabled bool
 	framecounter int
 	fpscounter   int
-	fpsclock     uint32
+	fpsclock     uint64
 	fpsticks     []time.Time
 	fpsticksidx  int
 
@@ -233,7 +233,7 @@ func (out *Output) render() {
 
 			// Update FPS counter in title bar
 			out.fpscounter++
-			if out.fpsclock+1000 < sdl.GetTicks() {
+			if out.fpsclock+1000 < sdl.GetTicks64() {
 				out.screen.SetTitle(fmt.Sprintf("%s - %d FPS", out.cfg.Title, out.fpscounter))
 				out.fpscounter = 0
 				out.fpsclock += 1000
@@ -244,7 +244,7 @@ func (out *Output) render() {
 }
 
 func (out *Output) renderVideo(video gfx.Buffer) {
-	out.frame.Update(nil, video.Pointer(), out.cfg.Width*4)
+	out.frame.Update(nil, unsafe.Pointer(&video.Pointer()[0]), out.cfg.Width*4)
 	out.renderer.Clear()
 	out.renderer.Copy(out.frame, nil, nil)
 	out.renderer.Present()
