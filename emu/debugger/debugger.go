@@ -2,7 +2,6 @@ package debugger
 
 import (
 	"fmt"
-	"ndsemu/emu"
 
 	ui "github.com/gizak/termui"
 )
@@ -44,7 +43,7 @@ type Cpu interface {
 }
 
 type Debugger struct {
-	sync   *emu.Sync
+	// sync   *emu.Sync
 	cpus   []Cpu
 	curcpu int
 
@@ -73,15 +72,13 @@ type dbgForCpu struct {
 	cpuidx int
 }
 
-func New(cpus []Cpu, sync *emu.Sync) *Debugger {
+func New(cpus []Cpu) *Debugger {
 	dbg := &Debugger{
-		sync:      sync,
 		cpus:      cpus,
 		focusline: -1,
-		// runch:     make(chan bool, 1),
-		running: make([]bool, len(cpus)),
-		pcchain: make([][]uint32, len(cpus)),
-		breakch: make(chan string),
+		running:   make([]bool, len(cpus)),
+		pcchain:   make([][]uint32, len(cpus)),
+		breakch:   make(chan string),
 	}
 
 	for idx, cpu := range cpus {

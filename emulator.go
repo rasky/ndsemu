@@ -219,7 +219,7 @@ func (emu *NDSEmulator) switchToGba() {
 }
 
 func (emu *NDSEmulator) StartDebugger() {
-	emu.dbg = debugger.New([]debugger.Cpu{nds7.Cpu, nds9.Cpu}, emu.Sync)
+	emu.dbg = debugger.New([]debugger.Cpu{nds7.Cpu, nds9.Cpu})
 
 	type DebugConfig struct {
 		Breakpoints []string
